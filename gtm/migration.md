@@ -45,7 +45,7 @@ To keep things simple, customers can retain their existing deployment strategy f
 
 - Newly provisioned DOKS worker nodes after the network upgrade will be automatically configured to support the target network architecture. No additional DOKS version upgrades or networking configuration are required on the customer side.
 - Customers can redeploy DOKS worker nodes by either creating a new DOKS cluster or scaling an existing cluster’s node pool from N → 0 → N, replacing the existing workers.
-- On DOKS worker nodes, 16 RDMA NICs are exposed, identified as fabrics 0–15. The odd- and even-numbered fabrics belong to two separate, isolated network planes. Cross-rail and cross-BU communication are supported within each plane, while communication between the two planes is not supported.
+- On DOKS worker nodes, 16 RDMA NICs are exposed, identified as fabrics 0–15. The odd- and even-numbered fabrics belong to two separate, isolated network planes. Cross-rail and cross-SU communication are supported within each plane, while communication between the two planes is not supported.
 - To expose RDMA NICs to pods, customers can use the DigitalOcean-provided ip-preserving-host-device CNI plugin. It extends the standard Host-Device CNI plugin to attach an existing RDMA NIC directly to a pod while preserving its network configuration, including IPv6 ULA addresses, associated IPv6 routes, and the VRF.
 - Alternatively, host networking (sharing the node's network namespace with pods) or other approaches may be considered depending on application requirements.
 
@@ -54,7 +54,7 @@ Refer to [doks/doks.md](doks/doks.md) for deployment examples and configuration 
 ### Customers using GPU Droplets
 
 - Customers can run the DigitalOcean-provided `gen-netplan.sh` script either through User Data during Droplet creation, or after the Droplet is running. The script queries the metadata service endpoint inside the Droplet and configures the RDMA NICs and their routing.
-- On GPU Droplets, 16 RDMA NICs are exposed, identified as eths 2–17. The odd- and even-numbered fabrics belong to two separate, isolated network planes. Cross-rail and cross-BU communication are supported within each plane, while communication between the two planes is not supported.
+- On GPU Droplets, 16 RDMA NICs are exposed, identified as eths 2–17. The odd- and even-numbered fabrics belong to two separate, isolated network planes. Cross-rail and cross-SU communication are supported within each plane, while communication between the two planes is not supported.
 - For self-managed Kubernetes clusters running on top of GPU Droplets, the DigitalOcean-provided ip-preserving-host-device CNI plugin could also be used to expose RDMA NICs to pods.
 
 Refer to [droplet/droplet.md](droplet/droplet.md) for deployment examples and configuration details.
