@@ -13,7 +13,7 @@ After the fabric upgrade and the required application configuration changes, dis
 | **IP Addressing** | RDMA NICs use IPv6 link-local addresses (`fe80::/10`) in DOKS, while addresses can be customized for GPU Droplets. | RDMA NICs use infrastructure-assigned IPv6 Unique Local Addresses (ULAs, e.g., `fd02::/64`). |
 | **Routing Context** | A single, flat network namespace with no hardware-enforced routing isolation. | Fully routed architecture with dedicated Layer 3 segments and VRF-based isolation between each NIC and its directly connected switch port. |
 
-![Rail-optimized GPU fabric architecture: two network planes, each with a spine layer and rail leaf switches interconnecting SU 1 through SU 8](arch.png)
+<img src="arch.png" alt="Rail-optimized GPU fabric architecture" width="500" height="450">
 
 ## Impact and Required Actions
 
